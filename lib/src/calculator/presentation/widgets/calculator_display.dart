@@ -9,12 +9,43 @@ class CalculatorDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<CalculatorEngine>(
       builder: (context, engine, child) {
+        String display = engine.state.display;
+        String? coefficients;
+        String mainDisplay = display;
+
+        if (display.contains('\n\n')) {
+          var parts = display.split('\n\n');
+          coefficients = parts[0];
+          mainDisplay = parts[1];
+        }
+
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           alignment: Alignment.bottomRight,
-          child: Text(
-            engine.state.display,
-            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              if (coefficients != null)
+                Text(
+                  coefficients,
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              if (coefficients != null) const SizedBox(height: 8),
+              Text(
+                mainDisplay,
+                textAlign: TextAlign.right,
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
         );
       },

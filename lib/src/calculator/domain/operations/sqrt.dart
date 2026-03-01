@@ -10,8 +10,9 @@ class SqrtOperation extends Operation {
   int get argCount => 0; // Unary operation
 
   @override
-  double execute(double accumulator, [double? operand]) {
-    if (accumulator < 0) throw Exception('Square root of negative number');
-    return math.sqrt(accumulator);
+  dynamic execute(List<double> operands) {
+    if (operands.isEmpty) return 0.0;
+    if (operands[0] < 0) throw Exception('Square root of negative number');
+    return math.sqrt(operands[0]);
   }
 }

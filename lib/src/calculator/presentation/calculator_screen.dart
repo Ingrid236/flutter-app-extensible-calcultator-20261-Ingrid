@@ -8,20 +8,29 @@ class CalculatorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF1E8D9), // bege
       appBar: AppBar(
         title: const Text(
-          'Extensible Calculator',
-          style: TextStyle(fontSize: 16),
+          'Calculadora Extensível',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 1.2,
+            color: Colors.black87,
+          ),
         ),
-        backgroundColor: Colors.blueGrey,
-        toolbarHeight: 35,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        iconTheme: const IconThemeData(color: Colors.black87),
+        centerTitle: true,
       ),
       body: const SafeArea(
         child: SingleChildScrollView(
           child: Column(
             children: [
+              SizedBox(height: 20),
               CalculatorDisplay(),
-              Divider(height: 1),
+              SizedBox(height: 20),
               CalculatorGrid(),
             ],
           ),

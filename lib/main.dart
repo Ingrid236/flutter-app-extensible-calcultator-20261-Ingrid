@@ -6,6 +6,7 @@ import 'src/calculator/domain/operations/subtraction.dart';
 import 'src/calculator/domain/operations/multiplication.dart';
 import 'src/calculator/domain/operations/division.dart';
 import 'src/calculator/domain/operations/sqrt.dart';
+import 'src/calculator/domain/bhaskara_operation.dart';
 import 'src/calculator/logic/calculator_engine.dart';
 import 'src/calculator/presentation/calculator_screen.dart';
 
@@ -15,7 +16,8 @@ void main() {
     ..register(SubtractionOperation())
     ..register(MultiplicationOperation())
     ..register(DivisionOperation())
-    ..register(SqrtOperation());
+    ..register(SqrtOperation())
+    ..register(BhaskaraOperation());
 
   runApp(
     MultiProvider(
