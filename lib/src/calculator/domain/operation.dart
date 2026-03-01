@@ -11,7 +11,7 @@ abstract class Operation {
   int get argCount;
 
   /// Executes the mathematical logic.
-  /// [accumulator] is the current value in the calculator.
-  /// [operand] is the second value (only provided if [argCount] is 1).
-  double execute(double accumulator, [double? operand]);
+  /// [operands] are the accumulated values provided by the user.
+  /// The length of [operands] matches `argCount + 1`.
+  dynamic execute(List<double> operands);
 }

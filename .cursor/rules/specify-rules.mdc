@@ -1,8 +1,10 @@
-# first_app_ueg_20261 Development Guidelines
+﻿# first_app_ueg_20261 Development Guidelines
 
 Auto-generated from all feature plans. Last updated: 2026-02-20
 
 ## Active Technologies
+- Dart 3.x, Flutter + provider, flutter_lints (001-bhaskara)
+- Dart 3.x, Flutter + `provider` (State Management) (002-bhaskara-fix)
 
 - Dart 3.11+ (per pubspec.yaml) + Flutter SDK, `provider` or `bloc` for state management, `get_it` for dependency injection/registration (NEEDS CLARIFICATION) (001-extensible-calculator)
 
@@ -22,9 +24,10 @@ tests/
 Dart 3.11+ (per pubspec.yaml): Follow standard conventions
 
 ## Recent Changes
+- 002-bhaskara-fix: Added Dart 3.x, Flutter + `provider` (State Management)
+- 001-bhaskara: Added Dart 3.x, Flutter + provider, flutter_lints
 - 001-extensible-calculator: Added Dart 3.11+ (per pubspec.yaml) + Flutter SDK, `provider` or `bloc` for state management, `get_it` for dependency injection/registration (NEEDS CLARIFICATION)
 
-- 001-extensible-calculator: Added Dart 3.11+ (per pubspec.yaml) + Flutter SDK, `provider` or `bloc` for state management, `get_it` for dependency injection/registration (NEEDS CLARIFICATION)
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->

@@ -9,7 +9,8 @@ class MultiplicationOperation extends Operation {
   int get argCount => 1;
 
   @override
-  double execute(double accumulator, [double? operand]) {
-    return accumulator * (operand ?? 0);
+  dynamic execute(List<double> operands) {
+    if (operands.isEmpty) return 0.0;
+    return operands[0] * (operands.length > 1 ? operands[1] : 0);
   }
 }
