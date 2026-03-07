@@ -30,87 +30,101 @@ class CalculatorGrid extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Basic operations and numbers grid
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 4,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 4.0,
-            children: [
-              OperationButton(
-                text: '7',
-                color: colorBege,
-                onPressed: () => engine.addDigit(7),
-              ),
-              OperationButton(
-                text: '8',
-                color: colorBege,
-                onPressed: () => engine.addDigit(8),
-              ),
-              OperationButton(
-                text: '9',
-                color: colorBege,
-                onPressed: () => engine.addDigit(9),
-              ),
-              _buildOpButton(engine, basicOps, '÷', color: colorCinza),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 4,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 1.2,
+                children: [
+                  OperationButton(
+                    text: 'C',
+                    color: colorCinzaEscuro,
+                    onPressed: engine.onClearPressed,
+                  ),
+                  const SizedBox.shrink(),
+                  const SizedBox.shrink(),
+                  _buildOpButton(engine, basicOps, '÷', color: colorCinza),
 
-              OperationButton(
-                text: '4',
-                color: colorBege,
-                onPressed: () => engine.addDigit(4),
-              ),
-              OperationButton(
-                text: '5',
-                color: colorBege,
-                onPressed: () => engine.addDigit(5),
-              ),
-              OperationButton(
-                text: '6',
-                color: colorBege,
-                onPressed: () => engine.addDigit(6),
-              ),
-              _buildOpButton(engine, basicOps, '×', color: colorCinza),
+                  OperationButton(
+                    text: '7',
+                    color: colorBege,
+                    onPressed: () => engine.addString('7'),
+                  ),
+                  OperationButton(
+                    text: '8',
+                    color: colorBege,
+                    onPressed: () => engine.addString('8'),
+                  ),
+                  OperationButton(
+                    text: '9',
+                    color: colorBege,
+                    onPressed: () => engine.addString('9'),
+                  ),
+                  _buildOpButton(engine, basicOps, '×', color: colorCinza),
 
-              OperationButton(
-                text: '1',
-                color: colorBege,
-                onPressed: () => engine.addDigit(1),
-              ),
-              OperationButton(
-                text: '2',
-                color: colorBege,
-                onPressed: () => engine.addDigit(2),
-              ),
-              OperationButton(
-                text: '3',
-                color: colorBege,
-                onPressed: () => engine.addDigit(3),
-              ),
-              _buildOpButton(engine, basicOps, '-', color: colorCinza),
+                  OperationButton(
+                    text: '4',
+                    color: colorBege,
+                    onPressed: () => engine.addString('4'),
+                  ),
+                  OperationButton(
+                    text: '5',
+                    color: colorBege,
+                    onPressed: () => engine.addString('5'),
+                  ),
+                  OperationButton(
+                    text: '6',
+                    color: colorBege,
+                    onPressed: () => engine.addString('6'),
+                  ),
+                  _buildOpButton(engine, basicOps, '-', color: colorCinza),
 
-              OperationButton(
-                text: 'C',
-                color: colorCinzaEscuro,
-                onPressed: engine.onClearPressed,
+                  OperationButton(
+                    text: '1',
+                    color: colorBege,
+                    onPressed: () => engine.addString('1'),
+                  ),
+                  OperationButton(
+                    text: '2',
+                    color: colorBege,
+                    onPressed: () => engine.addString('2'),
+                  ),
+                  OperationButton(
+                    text: '3',
+                    color: colorBege,
+                    onPressed: () => engine.addString('3'),
+                  ),
+                  _buildOpButton(engine, basicOps, '+', color: colorCinza),
+
+                  const SizedBox.shrink(),
+                  OperationButton(
+                    text: '0',
+                    color: colorBege,
+                    onPressed: () => engine.addString('0'),
+                  ),
+                  OperationButton(
+                    text: '.',
+                    color: colorBege,
+                    onPressed: () => engine.addString(','),
+                  ),
+                  OperationButton(
+                    text: '=',
+                    color: colorCinza,
+                    onPressed: engine.onEqualsPressed,
+                  ),
+                ],
               ),
-              OperationButton(
-                text: '0',
-                color: colorBege,
-                onPressed: () => engine.addDigit(0),
-              ),
-              OperationButton(
-                text: '=',
-                color: colorCinza,
-                onPressed: engine.onEqualsPressed,
-              ),
-              _buildOpButton(engine, basicOps, '+', color: colorCinza),
-            ],
+            ),
           ),
 
           const SizedBox(height: 24),
           const Divider(height: 1, color: colorCinzaEscuro),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
 
           // Extra Operations section
           const Text(
@@ -129,6 +143,7 @@ class CalculatorGrid extends StatelessWidget {
             runSpacing: 8,
             alignment: WrapAlignment.center,
             children: [
+              _buildExtraButton('+/-', colorCinzaEscuro, engine.toggleSign),
               _buildExtraButton(
                 'x²',
                 colorCinzaEscuro,

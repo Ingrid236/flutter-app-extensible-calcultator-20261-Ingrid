@@ -5,6 +5,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-20
 ## Active Technologies
 - Dart 3.x, Flutter + provider, flutter_lints (001-bhaskara)
 - Dart 3.x, Flutter + `provider` (State Management) (002-bhaskara-fix)
+- [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION] (1-improve-calc-inputs)
+- [if applicable, e.g., PostgreSQL, CoreData, files or N/A] (1-improve-calc-inputs)
 
 - Dart 3.11+ (per pubspec.yaml) + Flutter SDK, `provider` or `bloc` for state management, `get_it` for dependency injection/registration (NEEDS CLARIFICATION) (001-extensible-calculator)
 
@@ -24,9 +26,9 @@ tests/
 Dart 3.11+ (per pubspec.yaml): Follow standard conventions
 
 ## Recent Changes
+- 1-improve-calc-inputs: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 - 002-bhaskara-fix: Added Dart 3.x, Flutter + `provider` (State Management)
 - 001-bhaskara: Added Dart 3.x, Flutter + provider, flutter_lints
-- 001-extensible-calculator: Added Dart 3.11+ (per pubspec.yaml) + Flutter SDK, `provider` or `bloc` for state management, `get_it` for dependency injection/registration (NEEDS CLARIFICATION)
 
 
 <!-- MANUAL ADDITIONS START -->

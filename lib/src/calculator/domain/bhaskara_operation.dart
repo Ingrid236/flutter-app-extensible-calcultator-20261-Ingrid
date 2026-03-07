@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:first_app_ueg_20261/src/calculator/domain/operation.dart';
+import '../utils/number_parser.dart';
+import 'calculator_exception.dart';
 
 class BhaskaraOperation extends Operation {
   @override
@@ -14,7 +16,7 @@ class BhaskaraOperation extends Operation {
   @override
   dynamic execute(List<double> operands) {
     if (operands.length < 3) {
-      return 'Error: missing inputs';
+      throw CalculatorException('Erro: faltam parâmetros');
     }
 
     final double a = operands[0];
@@ -22,29 +24,23 @@ class BhaskaraOperation extends Operation {
     final double c = operands[2];
 
     if (a == 0) {
-      return 'Erro: a=0 não é equação do 2º grau';
+      throw CalculatorException('Erro: a=0 não é equação do 2º grau');
     }
 
-    final header = 'A=${_format(a)}, B=${_format(b)}, C=${_format(c)}\n\n';
+    final header =
+        'A=${NumberParser.format(a)}, B=${NumberParser.format(b)}, C=${NumberParser.format(c)}\n\n';
 
     final double delta = math.pow(b, 2) - (4 * a * c);
 
     if (delta < 0) {
-      return '${header}não existem raízes reais';
+      throw CalculatorException('Erro: Não existem raízes reais (Δ < 0)');
     } else if (delta == 0) {
       final double x = -b / (2 * a);
-      return '${header}x=${_format(x)}';
+      return '${header}x=${NumberParser.format(x)}';
     } else {
       final double x1 = (-b + math.sqrt(delta)) / (2 * a);
       final double x2 = (-b - math.sqrt(delta)) / (2 * a);
-      return '${header}x1=${_format(x1)}, x2=${_format(x2)}';
+      return '${header}x1=${NumberParser.format(x1)}, x2=${NumberParser.format(x2)}';
     }
-  }
-
-  String _format(double value) {
-    if (value == value.toInt()) {
-      return value.toInt().toString();
-    }
-    return value.toStringAsFixed(2).replaceAll(RegExp(r'([.]*0+)(?!.*\d)'), '');
   }
 }

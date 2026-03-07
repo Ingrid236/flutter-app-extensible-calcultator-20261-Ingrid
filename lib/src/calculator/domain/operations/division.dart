@@ -1,4 +1,5 @@
 import '../operation.dart';
+import '../calculator_exception.dart';
 
 class DivisionOperation extends Operation {
   @override
@@ -12,7 +13,7 @@ class DivisionOperation extends Operation {
   dynamic execute(List<double> operands) {
     if (operands.isEmpty) return 0.0;
     final divisor = operands.length > 1 ? operands[1] : 0;
-    if (divisor == 0) throw Exception('Division by zero');
+    if (divisor == 0) throw CalculatorException('Erro: Divisão por zero');
     return operands[0] / divisor;
   }
 }

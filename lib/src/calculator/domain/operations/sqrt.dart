@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import '../operation.dart';
+import '../calculator_exception.dart';
 
 class SqrtOperation extends Operation {
   @override
@@ -12,7 +13,8 @@ class SqrtOperation extends Operation {
   @override
   dynamic execute(List<double> operands) {
     if (operands.isEmpty) return 0.0;
-    if (operands[0] < 0) throw Exception('Square root of negative number');
+    if (operands[0] < 0)
+      throw CalculatorException('Erro: Raiz de número negativo');
     return math.sqrt(operands[0]);
   }
 }

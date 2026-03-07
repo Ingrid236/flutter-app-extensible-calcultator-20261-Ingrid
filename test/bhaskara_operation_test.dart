@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:first_app_ueg_20261/src/calculator/domain/bhaskara_operation.dart';
+import 'package:first_app_ueg_20261/src/calculator/domain/calculator_exception.dart';
 
 void main() {
   group('BhaskaraOperation Tests', () {
@@ -20,13 +21,17 @@ void main() {
     });
 
     test('Should return error message when Delta < 0', () {
-      final result = operation.execute([1, 1, 1]);
-      expect(result, 'A=1, B=1, C=1\n\nnão existem raízes reais');
+      expect(
+        () => operation.execute([1, 1, 1]),
+        throwsA(isA<CalculatorException>()),
+      );
     });
 
     test('Should return an error message when a = 0', () {
-      final result = operation.execute([0, 5, 2]);
-      expect(result, 'Erro: a=0 não é equação do 2º grau');
+      expect(
+        () => operation.execute([0, 5, 2]),
+        throwsA(isA<CalculatorException>()),
+      );
     });
   });
 }

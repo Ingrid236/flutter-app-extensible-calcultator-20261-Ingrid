@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:first_app_ueg_20261/src/calculator/domain/operation.dart';
 import 'package:first_app_ueg_20261/src/calculator/domain/bhaskara_operation.dart';
 import 'package:first_app_ueg_20261/src/calculator/domain/quadratic_parser.dart';
+import '../utils/number_parser.dart';
+import '../utils/error_handler.dart';
 import 'calculator_state.dart';
 
 class CalculatorEngine extends ChangeNotifier {
@@ -9,15 +11,40 @@ class CalculatorEngine extends ChangeNotifier {
 
   CalculatorState get state => _state;
 
-  void addDigit(int digit) {
+  void addString(String char) {
+    if (char == '.' || char == ',') {
+      if (!NumberParser.canAppendDecimal(_state.display)) return;
+      if (_state.isNewNumber || _state.display == '0') {
+        _state = _state.copyWith(display: '0,', isNewNumber: false);
+        notifyListeners();
+        return;
+      }
+      char = ',';
+    }
+
     String newDisplay;
     if (_state.isNewNumber || _state.display == '0') {
-      newDisplay = digit.toString();
+      newDisplay = char == ',' ? '0,' : char;
     } else {
-      newDisplay = _state.display + digit.toString();
+      newDisplay = _state.display + char;
     }
 
     _state = _state.copyWith(display: newDisplay, isNewNumber: false);
+    notifyListeners();
+  }
+
+  void toggleSign() {
+    if (_state.isEquationMode) return;
+    if (_state.display == '0' || _state.display.isEmpty) return;
+
+    String newDisplay;
+    if (_state.display.startsWith('-')) {
+      newDisplay = _state.display.substring(1);
+    } else {
+      newDisplay = '-' + _state.display;
+    }
+
+    _state = _state.copyWith(display: newDisplay);
     notifyListeners();
   }
 
@@ -60,12 +87,19 @@ class CalculatorEngine extends ChangeNotifier {
 
     if (operation.argCount == 0) {
       // Unary operation like sqrt or square
-      final current = double.tryParse(_state.display) ?? 0;
-      final result = operation.execute([current]);
-      _state = _state.copyWith(
-        display: _formatResult(result),
-        isNewNumber: true,
-      );
+      final current = NumberParser.parse(_state.display);
+      try {
+        final result = operation.execute([current]);
+        _state = _state.copyWith(
+          display: _formatResult(result),
+          isNewNumber: true,
+        );
+      } catch (e) {
+        _state = _state.copyWith(
+          display: ErrorHandler.handle(e),
+          isNewNumber: true,
+        );
+      }
     } else {
       // Binary or N-ary operation
       if (_state.pendingOperation != null && !_state.isNewNumber) {
@@ -78,7 +112,7 @@ class CalculatorEngine extends ChangeNotifier {
           // pressing an operation button might mean "next argument" or similar,
           // but typically standard calculators don't chain n-ary operations directly.
           // We'll accumulate the input.
-          final current = double.tryParse(_state.display) ?? 0;
+          final current = NumberParser.parse(_state.display);
           final newSecondaries = List<double>.from(_state.secondaryOperands)
             ..add(current);
 
@@ -99,7 +133,7 @@ class CalculatorEngine extends ChangeNotifier {
       }
 
       _state = _state.copyWith(
-        accumulator: double.tryParse(_state.display),
+        accumulator: NumberParser.parse(_state.display),
         secondaryOperands: const [],
         pendingOperation: operation,
         isNewNumber: true,
@@ -121,7 +155,7 @@ class CalculatorEngine extends ChangeNotifier {
         );
       } catch (e) {
         _state = _state.copyWith(
-          display: 'Error parsing equation',
+          display: ErrorHandler.handle(e),
           isEquationMode: false,
           isNewNumber: true,
         );
@@ -154,14 +188,14 @@ class CalculatorEngine extends ChangeNotifier {
       final result = _state.pendingOperation!.execute(operands);
       _state = _state.copyWith(display: _formatResult(result));
     } catch (e) {
-      _state = _state.copyWith(display: 'Error');
+      _state = _state.copyWith(display: ErrorHandler.handle(e));
     }
   }
 
   void _calculate() {
     if (_state.pendingOperation == null || _state.accumulator == null) return;
 
-    final current = double.tryParse(_state.display) ?? 0;
+    final current = NumberParser.parse(_state.display);
 
     final newSecondaries = List<double>.from(_state.secondaryOperands);
     // Only add current to secondaries if we aren't already at max capacity
@@ -174,12 +208,8 @@ class CalculatorEngine extends ChangeNotifier {
   String _formatResult(dynamic result) {
     if (result is String) return result;
     if (result is double) {
-      if (result.isInfinite || result.isNaN) return 'Error';
-      if (result == result.toInt()) {
-        return result.toInt().toString();
-      }
-      return result.toString();
+      return NumberParser.format(result);
     }
-    return 'Error';
+    return ErrorHandler.handle(Exception('Erro Desconhecido'));
   }
 }

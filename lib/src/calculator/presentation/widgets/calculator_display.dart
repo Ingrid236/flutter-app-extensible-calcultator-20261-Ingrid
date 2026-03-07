@@ -40,9 +40,10 @@ class CalculatorDisplay extends StatelessWidget {
               Text(
                 mainDisplay,
                 textAlign: TextAlign.right,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
+                  color: mainDisplay.startsWith('Erro') ? Colors.red : null,
                 ),
               ),
             ],
